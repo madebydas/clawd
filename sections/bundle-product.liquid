@@ -1,0 +1,278 @@
+{% comment %}
+  Bundle Product PDP Section
+  J. Queen New York - Shopify Plus
+  Requires: product with bundle metafields
+{% endcomment %}
+
+{%- liquid
+  assign is_bundle = product.metafields.bundle.is_bundle
+  assign bundle_type = product.metafields.bundle.bundle_type
+  assign discount = product.metafields.bundle.discount_percentage | default: 20
+  assign components = product.metafields.bundle.component_products.value
+  assign quantities = product.metafields.bundle.component_quantities.value
+  assign available_colors = product.metafields.bundle.available_colors.value
+  assign tagline = product.metafields.bundle.bundle_tagline
+  assign bundle_description = product.metafields.bundle.bundle_description
+
+  assign current_variant = product.selected_or_first_available_variant
+  assign current_color = current_variant.option1
+  assign current_size = current_variant.option2
+
+  assign alternate_bundle = section.settings.alternate_bundle
+-%}
+
+{{ 'bundle-pdp.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="bundle-pdp"
+  data-section-id="{{ section.id }}"
+  data-product-id="{{ product.id }}"
+  data-bundle-type="{{ bundle_type }}"
+  data-discount="{{ discount }}"
+>
+  {%- comment -%} Bundle Type Toggle {%- endcomment -%}
+  {%- if section.settings.show_bundle_toggle and alternate_bundle != blank -%}
+    <div class="bundle-toggle">
+      <a
+        href="{{ product.url }}"
+        class="bundle-toggle__btn {% if bundle_type == 'duvet' %}is-active{% endif %}"
+      >
+        Duvet Bundle
+      </a>
+      <a
+        href="{{ alternate_bundle.url }}"
+        class="bundle-toggle__btn {% if bundle_type == 'quilt' %}is-active{% endif %}"
+      >
+        Quilt Bundle
+      </a>
+    </div>
+  {%- endif -%}
+
+  {%- render 'bundle-hero',
+    product: product,
+    tagline: tagline,
+    current_variant: current_variant,
+    discount: discount
+  -%}
+
+  <div class="bundle-pdp__container">
+    <div class="bundle-pdp__grid">
+
+      {%- comment -%} Left Column: Visual + Components {%- endcomment -%}
+      <div class="bundle-pdp__left">
+        {%- comment -%} Product Image Gallery {%- endcomment -%}
+        <div class="bundle-product-visual" data-product-visual>
+          {%- if product.featured_image -%}
+            <div class="bundle-product-visual__main">
+              <img
+                src="{{ product.featured_image | image_url: width: 800 }}"
+                alt="{{ product.featured_image.alt | default: product.title }}"
+                width="800"
+                height="{{ 800 | divided_by: product.featured_image.aspect_ratio | round }}"
+                loading="eager"
+              >
+            </div>
+          {%- endif -%}
+
+          {%- if product.images.size > 1 -%}
+            <div class="bundle-product-visual__thumbs">
+              {%- for image in product.images limit: 4 -%}
+                <button
+                  type="button"
+                  class="bundle-product-visual__thumb {% if forloop.first %}is-active{% endif %}"
+                  data-image-thumb
+                  data-image-src="{{ image | image_url: width: 800 }}"
+                >
+                  <img
+                    src="{{ image | image_url: width: 150 }}"
+                    alt="{{ image.alt | default: product.title }}"
+                    width="150"
+                    height="{{ 150 | divided_by: image.aspect_ratio | round }}"
+                    loading="lazy"
+                  >
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- render 'bundle-components',
+          components: components,
+          quantities: quantities,
+          discount: discount
+        -%}
+      </div>
+
+      {%- comment -%} Right Column: Selection + CTA {%- endcomment -%}
+      <div class="bundle-pdp__right">
+        <div class="bundle-pdp__sticky">
+          <h1 class="bundle-pdp__title">{{ product.title }}</h1>
+
+          {%- if bundle_description != blank -%}
+            <p class="bundle-pdp__description">{{ bundle_description }}</p>
+          {%- else -%}
+            <p class="bundle-pdp__description">
+              Everything you need for the perfect bedroom. Premium cotton sateen sheets,
+              a luxurious {{ bundle_type | default: 'duvet' }} set, and two plush pillows —
+              all at {{ discount }}% off.
+            </p>
+          {%- endif -%}
+
+          {%- form 'product', product, class: 'bundle-form', data-bundle-form: '' -%}
+
+            {%- comment -%} Color Selection {%- endcomment -%}
+            <div class="bundle-selector bundle-selector--color">
+              <label class="bundle-selector__label">
+                Color: <span class="bundle-selector__value" data-color-label>{{ current_color }}</span>
+              </label>
+              <div class="bundle-selector__options" data-color-options>
+                {%- if available_colors != blank -%}
+                  {%- for color in available_colors -%}
+                    {%- render 'bundle-color-swatch',
+                      color: color,
+                      selected: current_color,
+                      product: product,
+                      current_size: current_size
+                    -%}
+                  {%- endfor -%}
+                {%- else -%}
+                  {%- comment -%} Fallback to product options {%- endcomment -%}
+                  {%- assign color_options = product.options_by_name['Color'].values -%}
+                  {%- for color in color_options -%}
+                    {%- render 'bundle-color-swatch',
+                      color: color,
+                      selected: current_color,
+                      product: product,
+                      current_size: current_size
+                    -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              </div>
+            </div>
+
+            {%- comment -%} Size Selection {%- endcomment -%}
+            <div class="bundle-selector bundle-selector--size">
+              <label class="bundle-selector__label">Size</label>
+              <div class="bundle-selector__options bundle-selector__options--buttons" data-size-options>
+                {%- for size in product.options_by_name['Size'].values -%}
+                  {%- assign size_variant = product.variants | where: 'option1', current_color | where: 'option2', size | first -%}
+                  <button
+                    type="button"
+                    class="bundle-size-btn {% if size == current_size %}is-selected{% endif %}"
+                    data-size="{{ size }}"
+                    data-variant-id="{{ size_variant.id }}"
+                    {% if size_variant.available == false %}disabled{% endif %}
+                  >
+                    {{ size }}
+                  </button>
+                {%- endfor -%}
+              </div>
+            </div>
+
+            {%- comment -%} Hidden variant input {%- endcomment -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ current_variant.id }}"
+              data-variant-input
+            >
+
+            {%- comment -%} Quantity (hidden, always 1 for bundles) {%- endcomment -%}
+            <input type="hidden" name="quantity" value="1">
+
+            {%- comment -%} Price Summary {%- endcomment -%}
+            {%- render 'bundle-price-display',
+              current_variant: current_variant,
+              discount: discount,
+              components: components,
+              quantities: quantities,
+              savings_badge_color: section.settings.savings_badge_color
+            -%}
+
+            {%- comment -%} Add to Cart {%- endcomment -%}
+            <button
+              type="submit"
+              class="bundle-atc"
+              {% if current_variant.available == false %}disabled{% endif %}
+              data-add-to-cart
+            >
+              <span data-atc-text>
+                {%- if current_variant.available -%}
+                  Add Bundle to Cart — {{ current_variant.price | money }}
+                {%- else -%}
+                  Sold Out
+                {%- endif -%}
+              </span>
+            </button>
+
+            {%- render 'bundle-trust-badges' -%}
+
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Value Proposition Banner {%- endcomment -%}
+  <div class="bundle-value-prop">
+    <div class="bundle-value-prop__content">
+      <h2>Moving into a new home?</h2>
+      <p>Skip the overwhelm. One bundle, one decision — a complete, coordinated bedroom crafted from the finest cotton sateen. Hotel luxury, delivered to your doorstep.</p>
+    </div>
+  </div>
+
+  {%- comment -%} Product Variants JSON for JavaScript {%- endcomment -%}
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</div>
+
+<script src="{{ 'bundle-pdp.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Bundle Product",
+  "tag": "section",
+  "class": "bundle-product-section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_bundle_toggle",
+      "label": "Show bundle type toggle",
+      "default": true,
+      "info": "Allows switching between Duvet and Quilt bundles"
+    },
+    {
+      "type": "product",
+      "id": "alternate_bundle",
+      "label": "Alternate bundle product",
+      "info": "Link to the other bundle for toggle functionality"
+    },
+    {
+      "type": "color",
+      "id": "savings_badge_color",
+      "label": "Savings badge color",
+      "default": "#4A6741"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image position",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bundle Product"
+    }
+  ]
+}
+{% endschema %}

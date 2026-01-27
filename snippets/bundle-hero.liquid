@@ -1,0 +1,78 @@
+{% comment %}
+  Bundle Hero Section
+  Displays the hero area with dynamic color background based on selected color
+
+  Accepts:
+  - product: {Object} The bundle product
+  - tagline: {String} Bundle tagline from metafields
+  - current_variant: {Object} Currently selected variant
+  - discount: {Number} Discount percentage
+{% endcomment %}
+
+{%- liquid
+  assign current_color = current_variant.option1 | default: 'Crisp White'
+  assign bundle_price = current_variant.price
+  assign original_price = bundle_price | times: 100 | divided_by: 100 | minus: discount | times: -1 | plus: bundle_price | times: 100 | divided_by: 100 | minus: discount | divided_by: 100 | times: -1
+
+  comment
+    Calculate original price from discounted price
+    original_price = bundle_price / (1 - discount/100)
+  endcomment
+  assign discount_multiplier = 100 | minus: discount
+  assign original_price = bundle_price | times: 100 | divided_by: discount_multiplier
+  assign savings = original_price | minus: bundle_price
+-%}
+
+<div class="bundle-hero" data-bundle-hero data-current-color="{{ current_color }}">
+  <div class="bundle-hero__background" data-hero-background></div>
+
+  <div class="bundle-hero__content">
+    <span class="bundle-hero__eyebrow">The Complete Bedroom</span>
+
+    <h1 class="bundle-hero__title">{{ product.title }}</h1>
+
+    {%- if tagline != blank -%}
+      <p class="bundle-hero__tagline">{{ tagline }}</p>
+    {%- else -%}
+      <p class="bundle-hero__tagline">Everything you need. One beautiful bundle.</p>
+    {%- endif -%}
+
+    <div class="bundle-hero__pricing" data-hero-pricing>
+      <span class="bundle-hero__original-price" data-original-price>
+        {{ original_price | money }}
+      </span>
+      <span class="bundle-hero__bundle-price" data-bundle-price-value>
+        {{ bundle_price | money }}
+      </span>
+      <span class="bundle-hero__savings" data-savings-badge>
+        Save {{ savings | money }}
+      </span>
+    </div>
+
+    <div class="bundle-hero__scroll-hint">
+      <span>Scroll to customize</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 5v14M5 12l7 7 7-7"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<style>
+  .bundle-hero[data-current-color="Crisp White"] {
+    --hero-color-primary: #FAFAF8;
+    --hero-color-secondary: #E8E8E4;
+  }
+  .bundle-hero[data-current-color="Parchment"] {
+    --hero-color-primary: #F5F0E6;
+    --hero-color-secondary: #E8E0D0;
+  }
+  .bundle-hero[data-current-color="Almond"] {
+    --hero-color-primary: #E8DFD0;
+    --hero-color-secondary: #D4C9B8;
+  }
+  .bundle-hero[data-current-color="Pale Gold"] {
+    --hero-color-primary: #F0E6C8;
+    --hero-color-secondary: #E0D4B0;
+  }
+</style>

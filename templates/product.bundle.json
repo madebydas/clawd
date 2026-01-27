@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "bundle-product": {
+      "type": "bundle-product",
+      "settings": {
+        "show_bundle_toggle": true,
+        "savings_badge_color": "#4A6741",
+        "image_position": "left"
+      }
+    }
+  },
+  "order": [
+    "bundle-product"
+  ]
+}

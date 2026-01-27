@@ -1,0 +1,56 @@
+{% comment %}
+  Bundle Price Display
+  Shows price summary with strikethrough original, bundle price, and savings
+
+  Accepts:
+  - current_variant: {Object} Currently selected variant
+  - discount: {Number} Discount percentage
+  - components: {Array} Component products
+  - quantities: {Object} Component quantities
+  - savings_badge_color: {String} Color for savings badge
+{% endcomment %}
+
+{%- liquid
+  assign bundle_price = current_variant.price
+
+  comment
+    Calculate original price: bundle_price = original_price * (1 - discount/100)
+    So: original_price = bundle_price / (1 - discount/100)
+    Or: original_price = bundle_price * 100 / (100 - discount)
+  endcomment
+  assign discount_multiplier = 100 | minus: discount
+  assign original_price = bundle_price | times: 100 | divided_by: discount_multiplier
+  assign savings = original_price | minus: bundle_price
+
+  assign savings_color = savings_badge_color | default: '#4A6741'
+-%}
+
+<div class="bundle-price-summary" data-bundle-price>
+  <div class="bundle-price-summary__row">
+    <span>À la carte value</span>
+    <span class="bundle-price-summary__original" data-original-price>
+      {{ original_price | money }}
+    </span>
+  </div>
+
+  <div class="bundle-price-summary__row bundle-price-summary__row--savings">
+    <span>Bundle discount ({{ discount }}% off)</span>
+    <span class="bundle-price-summary__discount" data-savings style="color: {{ savings_color }};">
+      −{{ savings | money }}
+    </span>
+  </div>
+
+  <div class="bundle-price-summary__row bundle-price-summary__row--total">
+    <span>Your price</span>
+    <span class="bundle-price-summary__total" data-bundle-price-value>
+      {{ bundle_price | money }}
+    </span>
+  </div>
+
+  <div class="bundle-price-summary__badge" style="background-color: {{ savings_color }};">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+      <path d="M8 1L10 5.5L15 6L11.5 9.5L12.5 14.5L8 12L3.5 14.5L4.5 9.5L1 6L6 5.5L8 1Z" fill="currentColor"/>
+    </svg>
+    <span>You save {{ savings | money }}</span>
+  </div>
+</div>

@@ -1,0 +1,64 @@
+{% comment %}
+  Bundle Component Card
+  Displays a single component product in the bundle
+
+  Accepts:
+  - component: {Object} Product object for the component
+  - quantity: {Number} Quantity of this component in the bundle
+  - discount: {Number} Bundle discount percentage
+{% endcomment %}
+
+{%- liquid
+  assign component_price = component.price
+  assign total_price = component_price | times: quantity
+
+  case component.type
+    when 'Sheet Set'
+      assign icon = '🛏️'
+      assign details = '4-piece set: fitted sheet, flat sheet, 2 pillowcases'
+    when 'Duvet Set'
+      assign icon = '✨'
+      assign details = '3-piece set: duvet cover, 2 shams'
+    when 'Quilt Set'
+      assign icon = '🌙'
+      assign details = '3-piece set: quilt, 2 shams'
+    when 'Pillow'
+      assign icon = '☁️'
+      assign details = 'Down alternative, medium-firm support'
+    else
+      assign icon = '📦'
+      assign details = component.description | strip_html | truncate: 60
+  endcase
+-%}
+
+<div class="bundle-component" data-component-id="{{ component.id }}">
+  <div class="bundle-component__image">
+    {%- if component.featured_image -%}
+      <img
+        src="{{ component.featured_image | image_url: width: 120 }}"
+        alt="{{ component.featured_image.alt | default: component.title }}"
+        width="60"
+        height="60"
+        loading="lazy"
+      >
+    {%- else -%}
+      <span class="bundle-component__icon">{{ icon }}</span>
+    {%- endif -%}
+  </div>
+
+  <div class="bundle-component__info">
+    <h4 class="bundle-component__name">
+      {{ component.title }}
+      {%- if quantity > 1 -%}
+        <span class="bundle-component__quantity">×{{ quantity }}</span>
+      {%- endif -%}
+    </h4>
+    <p class="bundle-component__details">{{ details }}</p>
+  </div>
+
+  <div class="bundle-component__pricing">
+    <span class="bundle-component__price" data-component-price="{{ total_price }}">
+      {{ total_price | money }}
+    </span>
+  </div>
+</div>

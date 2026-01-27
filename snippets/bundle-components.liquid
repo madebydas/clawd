@@ -1,0 +1,86 @@
+{% comment %}
+  Bundle Components Display
+  Shows what's included in the bundle with individual pricing
+
+  Accepts:
+  - components: {Array} Array of component product references
+  - quantities: {Object} JSON object mapping product IDs to quantities
+  - discount: {Number} Discount percentage
+{% endcomment %}
+
+<div class="bundle-components">
+  <h3 class="bundle-components__title">What's Included</h3>
+
+  <div class="bundle-components__list">
+    {%- if components != blank -%}
+      {%- for component in components -%}
+        {%- assign quantity = 1 -%}
+        {%- if quantities != blank -%}
+          {%- assign component_id_string = component.id | append: '' -%}
+          {%- for q in quantities -%}
+            {%- if q[0] == component_id_string -%}
+              {%- assign quantity = q[1] -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+
+        {%- render 'bundle-component-card',
+          component: component,
+          quantity: quantity,
+          discount: discount
+        -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- comment -%} Fallback demo content when metafields not configured {%- endcomment -%}
+      <div class="bundle-component">
+        <div class="bundle-component__info">
+          <span class="bundle-component__icon">🛏️</span>
+          <div>
+            <h4 class="bundle-component__name">Premier Sateen Sheet Set</h4>
+            <p class="bundle-component__details">4-piece set: fitted sheet, flat sheet, 2 pillowcases</p>
+          </div>
+        </div>
+        <div class="bundle-component__pricing">
+          <span class="bundle-component__price">$143.99</span>
+        </div>
+      </div>
+
+      <div class="bundle-component">
+        <div class="bundle-component__info">
+          <span class="bundle-component__icon">✨</span>
+          <div>
+            <h4 class="bundle-component__name">Premier Sateen Duvet Set</h4>
+            <p class="bundle-component__details">3-piece set: duvet cover, 2 shams</p>
+          </div>
+        </div>
+        <div class="bundle-component__pricing">
+          <span class="bundle-component__price">$155.99</span>
+        </div>
+      </div>
+
+      <div class="bundle-component">
+        <div class="bundle-component__info">
+          <span class="bundle-component__icon">☁️</span>
+          <div>
+            <h4 class="bundle-component__name">Regency Bed Pillows</h4>
+            <p class="bundle-component__details">2 pillows: Down alternative, medium-firm</p>
+          </div>
+        </div>
+        <div class="bundle-component__pricing">
+          <span class="bundle-component__price">$83.98</span>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="bundle-components__summary">
+    <div class="bundle-components__summary-row">
+      <span>If purchased separately</span>
+      <span class="bundle-components__original-total" data-components-original>$383.96</span>
+    </div>
+    <div class="bundle-components__summary-row bundle-components__summary-row--savings">
+      <span>Bundle savings ({{ discount }}% off)</span>
+      <span class="bundle-components__savings" data-components-savings>-$77</span>
+    </div>
+  </div>
+</div>

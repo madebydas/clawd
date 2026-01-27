@@ -1,0 +1,65 @@
+{% comment %}
+  Bundle Color Swatch
+  Individual color swatch button for bundle selection
+
+  Accepts:
+  - color: {String} Color name
+  - selected: {String} Currently selected color
+  - product: {Object} Bundle product
+  - current_size: {String} Currently selected size
+{% endcomment %}
+
+{%- liquid
+  assign is_selected = false
+  if color == selected
+    assign is_selected = true
+  endif
+
+  assign color_variant = product.variants | where: 'option1', color | where: 'option2', current_size | first
+  assign is_available = true
+  if color_variant.available == false
+    assign is_available = false
+  endif
+
+  assign color_handle = color | handleize
+
+  case color
+    when 'Crisp White'
+      assign swatch_color = '#FAFAF8'
+      assign swatch_border = '#E0E0DC'
+    when 'Parchment'
+      assign swatch_color = '#F5F0E6'
+      assign swatch_border = '#DDD8CE'
+    when 'Almond'
+      assign swatch_color = '#E8DFD0'
+      assign swatch_border = '#D0C7B8'
+    when 'Pale Gold'
+      assign swatch_color = '#F0E6C8'
+      assign swatch_border = '#D8CEB0'
+    else
+      assign swatch_color = '#EEEEEE'
+      assign swatch_border = '#CCCCCC'
+  endcase
+-%}
+
+<button
+  type="button"
+  class="bundle-color-swatch {% if is_selected %}is-selected{% endif %} {% unless is_available %}is-unavailable{% endunless %}"
+  data-color-swatch
+  data-color="{{ color }}"
+  data-variant-id="{{ color_variant.id }}"
+  style="--swatch-color: {{ swatch_color }}; --swatch-border: {{ swatch_border }};"
+  aria-label="Select {{ color }}"
+  aria-pressed="{{ is_selected }}"
+  {% unless is_available %}disabled{% endunless %}
+>
+  <span class="bundle-color-swatch__inner"></span>
+  <span class="bundle-color-swatch__check" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </span>
+  {%- unless is_available -%}
+    <span class="bundle-color-swatch__unavailable" aria-hidden="true"></span>
+  {%- endunless -%}
+</button>
