@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premier Sateen Duvet Bundle | J. Queen New York</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2456;
+      --navy-light: #3d4f8f;
+      --text: #374151;
+      --text-muted: #6b7280;
+      --text-light: #9ca3af;
+      --border: #e5e7eb;
+      --bg-cream: #faf8f5;
+      --bg-white: #ffffff;
+      --green: #059669;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--bg-white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      background: var(--navy);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header__logo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .header__nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .header__nav a {
+      color: white;
+      text-decoration: none;
+      opacity: 0.9;
+    }
+    .header__nav a:hover { opacity: 1; }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 12px 24px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .breadcrumb a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* Main Layout */
+    .pdp {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      padding: 24px;
+    }
+    @media (max-width: 900px) {
+      .pdp { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* Gallery */
+    .gallery {
+      display: flex;
+      gap: 12px;
+      position: sticky;
+      top: 24px;
+      align-self: start;
+    }
+    .gallery__thumbs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 64px;
+    }
+    .gallery__thumb {
+      width: 64px;
+      height: 64px;
+      border: 2px solid transparent;
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+    }
+    .gallery__thumb:hover,
+    .gallery__thumb.is-active {
+      border-color: var(--navy);
+    }
+    .gallery__thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery__main {
+      flex: 1;
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+    .gallery__main img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .gallery__badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: white;
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 2px;
+    }
+    .gallery__nav {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+    }
+    .gallery__nav button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery__nav button:hover {
+      border-color: var(--navy);
+    }
+    @media (max-width: 900px) {
+      .gallery { flex-direction: column-reverse; }
+      .gallery__thumbs { flex-direction: row; width: auto; }
+      .gallery__thumb { width: 56px; height: 56px; }
+    }
+
+    /* Product Info */
+    .product-info {
+      padding-top: 8px;
+    }
+    .product-info__title {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .product-info__rating {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .product-info__stars {
+      color: #fbbf24;
+      font-size: 14px;
+    }
+    .product-info__reviews {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: underline;
+    }
+    .product-info__tagline {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Option Group */
+    .option-group {
+      margin-bottom: 24px;
+    }
+    .option-group__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .option-group__label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .option-group__value {
+      font-weight: 600;
+    }
+    .option-group__link {
+      font-size: 13px;
+      color: var(--text);
+      text-decoration: underline;
+    }
+
+    /* Color Swatches */
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+    }
+    .color-swatch:hover {
+      border-color: var(--text-light);
+    }
+    .color-swatch.is-selected {
+      border-color: var(--navy);
+      border-width: 2px;
+    }
+    .color-swatch.is-selected::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      border: 2px solid white;
+      border-radius: 50%;
+    }
+
+    /* Size Pills */
+    .size-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .size-pill {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: white;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .size-pill:hover {
+      border-color: var(--text-light);
+    }
+    .size-pill.is-selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: white;
+    }
+
+    /* Best Value */
+    .best-value {
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+    .best-value__badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .best-value__pricing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .best-value__original {
+      font-size: 16px;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .best-value__price {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .best-value__discount {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Bundle Section */
+    .bundle-section {
+      margin-bottom: 24px;
+    }
+    .bundle-section__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .bundle-section__title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .bundle-section__customize-all {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .bundle-section__customize-all:hover {
+      background: #f3f0eb;
+    }
+
+    /* Bundle Items */
+    .bundle-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bundle-item {
+      display: grid;
+      grid-template-columns: 80px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      background: var(--bg-cream);
+      border-radius: 8px;
+    }
+    .bundle-item__image {
+      width: 80px;
+      height: 80px;
+      border-radius: 6px;
+      overflow: hidden;
+      background: white;
+    }
+    .bundle-item__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bundle-item__details {
+      min-width: 0;
+    }
+    .bundle-item__name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .bundle-item__option {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .bundle-item__pricing {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .bundle-item__original {
+      font-size: 13px;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .bundle-item__price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .bundle-item__customize {
+      font-size: 13px;
+      color: var(--navy);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+    .bundle-item__customize:hover {
+      color: var(--navy-light);
+    }
+
+    /* Total */
+    .bundle-total {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      margin-bottom: 16px;
+    }
+    .bundle-total__original {
+      font-size: 16px;
+      color: var(--text-light);
+      text-decoration: line-through;
+    }
+    .bundle-total__price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .bundle-total__discount {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    /* Trust Bar */
+    .trust-bar {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .trust-bar svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Add to Cart */
+    .atc-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .atc-button {
+      flex: 1;
+      padding: 16px 32px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .atc-button:hover {
+      background: var(--navy-light);
+    }
+    .qty-select {
+      width: 70px;
+      padding: 16px 12px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 14px;
+      background: white;
+      cursor: pointer;
+    }
+    .wishlist-btn {
+      width: 52px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wishlist-btn:hover {
+      border-color: var(--navy);
+    }
+
+    /* Accordions */
+    .accordion {
+      border-top: 1px solid var(--border);
+    }
+    .accordion__item {
+      border-bottom: 1px solid var(--border);
+    }
+    .accordion__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      background: none;
+      border: none;
+      width: 100%;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+    }
+    .accordion__header:hover {
+      color: var(--navy);
+    }
+    .accordion__icon {
+      transition: transform 0.2s ease;
+    }
+    .accordion__item.is-open .accordion__icon {
+      transform: rotate(180deg);
+    }
+    .accordion__content {
+      display: none;
+      padding-bottom: 16px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .accordion__item.is-open .accordion__content {
+      display: block;
+    }
+
+    /* Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    .modal.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 36, 86, 0.5);
+      cursor: pointer;
+    }
+    .modal__content {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal.is-open .modal__content {
+      transform: translateY(0);
+    }
+    .modal__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal__title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .modal__close {
+      width: 36px;
+      height: 36px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+    }
+    .modal__close:hover {
+      background: var(--bg-cream);
+      color: var(--navy);
+    }
+    .modal__body {
+      padding: 24px;
+    }
+    .modal__option-group {
+      margin-bottom: 24px;
+    }
+    .modal__label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .modal__swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .modal__swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .modal__swatch:hover {
+      transform: scale(1.1);
+    }
+    .modal__swatch.is-selected {
+      border-color: var(--navy);
+      border-width: 3px;
+    }
+    .modal__sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal__size {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .modal__size:hover {
+      border-color: var(--text-light);
+    }
+    .modal__size.is-selected {
+      border-color: var(--navy);
+      background: #f0f4ff;
+      color: var(--navy);
+      font-weight: 500;
+    }
+    .modal__footer {
+      padding: 20px 24px;
+      background: var(--bg-cream);
+    }
+    .modal__save {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .modal__save:hover {
+      background: var(--navy-light);
+    }
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header__logo">J. Queen New York</div>
+  <nav class="header__nav">
+    <a href="#">Bedding</a>
+    <a href="#">Bath</a>
+    <a href="#">Bundles</a>
+    <a href="#">Sale</a>
+  </nav>
+</header>
+
+<!-- Breadcrumb -->
+<nav class="breadcrumb">
+  <a href="#">Home</a><span>/</span>
+  <a href="#">All Bed</a><span>/</span>
+  <a href="#">Bundles</a><span>/</span>
+  Premier Sateen Duvet Bundle
+</nav>
+
+<!-- Main PDP -->
+<main class="pdp">
+  <!-- Gallery -->
+  <div class="gallery">
+    <div class="gallery__thumbs">
+      <button class="gallery__thumb is-active" data-thumb="0">
+        <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=150&h=150&fit=crop" alt="">
+      </button>
+      <button class="gallery__thumb" data-thumb="1">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=150&h=150&fit=crop" alt="">
+      </button>
+      <button class="gallery__thumb" data-thumb="2">
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=150&h=150&fit=crop" alt="">
+      </button>
+      <button class="gallery__thumb" data-thumb="3">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=150&h=150&fit=crop" alt="">
+      </button>
+    </div>
+    <div class="gallery__main">
+      <span class="gallery__badge">Best Seller</span>
+      <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop" alt="Premier Sateen Duvet Bundle" id="mainImage">
+      <div class="gallery__nav">
+        <button onclick="prevImage()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button onclick="nextImage()">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="product-info">
+    <h1 class="product-info__title">Premier Sateen Duvet Bundle</h1>
+    <div class="product-info__rating">
+      <span class="product-info__stars">★★★★★</span>
+      <a href="#reviews" class="product-info__reviews">(2,847)</a>
+    </div>
+    <p class="product-info__tagline">Silky soft. Luxuriously smooth. Hotel-quality comfort.</p>
+
+    <!-- Color -->
+    <div class="option-group">
+      <div class="option-group__header">
+        <span class="option-group__label">Color <span class="option-group__value" id="colorLabel">Crisp White</span></span>
+      </div>
+      <div class="color-swatches" id="colorSwatches">
+        <button class="color-swatch is-selected" data-color="Crisp White" style="background: #FAFAF8;" title="Crisp White"></button>
+        <button class="color-swatch" data-color="Parchment" style="background: #F5F0E6;" title="Parchment"></button>
+        <button class="color-swatch" data-color="Almond" style="background: #E8DFD0;" title="Almond"></button>
+        <button class="color-swatch" data-color="Pale Gold" style="background: #F0E6C8;" title="Pale Gold"></button>
+        <button class="color-swatch" data-color="Sage" style="background: #C5D4C0;" title="Sage"></button>
+        <button class="color-swatch" data-color="Slate" style="background: #94A3B8;" title="Slate"></button>
+        <button class="color-swatch" data-color="Navy" style="background: #1e3a5f;" title="Navy"></button>
+        <button class="color-swatch" data-color="Charcoal" style="background: #374151;" title="Charcoal"></button>
+      </div>
+    </div>
+
+    <!-- Size -->
+    <div class="option-group">
+      <div class="option-group__header">
+        <span class="option-group__label">Size <span class="option-group__value" id="sizeLabel">Full/Queen</span></span>
+        <a href="#" class="option-group__link">Size Guide</a>
+      </div>
+      <div class="size-pills" id="sizePills">
+        <button class="size-pill" data-size="Twin/Twin XL">Twin/Twin XL</button>
+        <button class="size-pill is-selected" data-size="Full/Queen">Full/Queen</button>
+        <button class="size-pill" data-size="King/Cali King">King/Cali King</button>
+      </div>
+    </div>
+
+    <!-- Best Value -->
+    <div class="best-value">
+      <div class="best-value__badge">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0l2 5.5 5.5.5-4 4 1 5.5L8 12.5l-4.5 3 1-5.5-4-4 5.5-.5z"/></svg>
+        Best Value
+      </div>
+      <div class="best-value__pricing">
+        <span class="best-value__original" id="heroOriginal">$383.96</span>
+        <span class="best-value__price" id="heroPrice">$307.17</span>
+        <span class="best-value__discount">20% off</span>
+      </div>
+    </div>
+
+    <!-- Bundle Section -->
+    <div class="bundle-section">
+      <div class="bundle-section__header">
+        <span class="bundle-section__title">Your bundle:</span>
+      </div>
+      <button class="bundle-section__customize-all" onclick="alert('Opens global customization')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        Customize to mix and match colors or sizes.
+      </button>
+
+      <div class="bundle-items" id="bundleItems">
+        <!-- Sheet Set -->
+        <div class="bundle-item" data-component="sheet-set">
+          <div class="bundle-item__image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#FAFAF8,#e8e4dc);"></div>
+          </div>
+          <div class="bundle-item__details">
+            <div class="bundle-item__name">Premier Sateen Sheet Set</div>
+            <div class="bundle-item__option">Color: <span data-color>Crisp White</span></div>
+            <div class="bundle-item__option">Size: <span data-size>Queen</span></div>
+            <div class="bundle-item__pricing">
+              <span class="bundle-item__original" data-original>$143.99</span>
+              <span class="bundle-item__price" data-price>$115.19</span>
+            </div>
+          </div>
+          <button class="bundle-item__customize" onclick="openModal('sheet-set')">Customize</button>
+        </div>
+
+        <!-- Duvet Set -->
+        <div class="bundle-item" data-component="duvet-set">
+          <div class="bundle-item__image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#FAFAF8,#d9d4ca);"></div>
+          </div>
+          <div class="bundle-item__details">
+            <div class="bundle-item__name">Premier Sateen Duvet Set</div>
+            <div class="bundle-item__option">Color: <span data-color>Crisp White</span></div>
+            <div class="bundle-item__option">Size: <span data-size>Full/Queen</span></div>
+            <div class="bundle-item__pricing">
+              <span class="bundle-item__original" data-original>$155.99</span>
+              <span class="bundle-item__price" data-price>$124.79</span>
+            </div>
+          </div>
+          <button class="bundle-item__customize" onclick="openModal('duvet-set')">Customize</button>
+        </div>
+
+        <!-- Pillows -->
+        <div class="bundle-item" data-component="pillows">
+          <div class="bundle-item__image">
+            <div style="width:100%;height:100%;background:linear-gradient(135deg,#f5f5f5,#e5e5e5);"></div>
+          </div>
+          <div class="bundle-item__details">
+            <div class="bundle-item__name">Regency Bed Pillows (2)</div>
+            <div class="bundle-item__option">Color: <span data-color>White</span></div>
+            <div class="bundle-item__option">Size: <span data-size>Standard</span></div>
+            <div class="bundle-item__pricing">
+              <span class="bundle-item__original" data-original>$83.98</span>
+              <span class="bundle-item__price" data-price>$67.18</span>
+            </div>
+          </div>
+          <button class="bundle-item__customize" onclick="openModal('pillows')">Customize</button>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="bundle-total">
+        <span class="bundle-total__original" id="totalOriginal">$383.96</span>
+        <span class="bundle-total__price" id="totalPrice">$307.17</span>
+        <span class="bundle-total__discount">20% off</span>
+      </div>
+    </div>
+
+    <!-- Trust Bar -->
+    <div class="trust-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8zM5.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM18.5 21a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"/></svg>
+      Fast, free shipping on orders $100+ | 30 Day Returns | Earn Rewards Points
+    </div>
+
+    <!-- Add to Cart -->
+    <div class="atc-row">
+      <button class="atc-button" id="atcButton">Add to Cart</button>
+      <select class="qty-select">
+        <option>1</option>
+        <option>2</option>
+        <option>3</option>
+      </select>
+      <button class="wishlist-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+    </div>
+
+    <!-- Accordions -->
+    <div class="accordion">
+      <div class="accordion__item is-open">
+        <button class="accordion__header" onclick="toggleAccordion(this)">
+          Why You'll Love It
+          <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion__content">
+          <p>Our Premier Sateen collection features a silky-smooth 400 thread count cotton sateen weave that's cool to the touch and drapes beautifully. This bundle includes everything you need for a complete bedroom refresh.</p>
+          <br>
+          <p><strong>How It Feels:</strong> Buttery soft with a subtle sheen, like sleeping in a luxury hotel.</p>
+          <br>
+          <p><strong>How It Looks:</strong> Elegant drape with a gentle luster that catches the light.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__header" onclick="toggleAccordion(this)">
+          Details
+          <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion__content">
+          <p>• 400 thread count long-staple cotton<br>• Sateen weave for silky feel<br>• OEKO-TEX certified<br>• Machine washable</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__header" onclick="toggleAccordion(this)">
+          Returns
+          <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion__content">
+          <p>We offer a 30-day return policy on all bedding items. Items must be unused and in original packaging. Free returns on all orders.</p>
+        </div>
+      </div>
+      <div class="accordion__item">
+        <button class="accordion__header" onclick="toggleAccordion(this)">
+          Dimensions
+          <svg class="accordion__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion__content">
+          <p><strong>Queen Sheet Set:</strong> Fitted 60"x80"+16", Flat 96"x104", Pillowcases 20"x30"<br><strong>Full/Queen Duvet:</strong> 88"x92"<br><strong>Standard Pillows:</strong> 20"x26"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Customize Modal -->
+<div class="modal" id="customizeModal">
+  <div class="modal__backdrop" onclick="closeModal()"></div>
+  <div class="modal__content">
+    <div class="modal__header">
+      <h3 class="modal__title" id="modalTitle">Customize Item</h3>
+      <button class="modal__close" onclick="closeModal()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="modal__option-group">
+        <label class="modal__label">Color</label>
+        <div class="modal__swatches" id="modalSwatches"></div>
+      </div>
+      <div class="modal__option-group">
+        <label class="modal__label">Size</label>
+        <div class="modal__sizes" id="modalSizes"></div>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button class="modal__save" onclick="saveSelection()">Save Selection</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Component data
+const components = {
+  'sheet-set': {
+    name: 'Premier Sateen Sheet Set',
+    basePrice: 14399,
+    colors: ['Crisp White', 'Parchment', 'Almond', 'Pale Gold', 'Sage', 'Slate', 'Navy', 'Charcoal'],
+    sizes: ['Twin', 'Full', 'Queen', 'King', 'Cal King'],
+    colorHex: { 'Crisp White': '#FAFAF8', 'Parchment': '#F5F0E6', 'Almond': '#E8DFD0', 'Pale Gold': '#F0E6C8', 'Sage': '#C5D4C0', 'Slate': '#94A3B8', 'Navy': '#1e3a5f', 'Charcoal': '#374151' }
+  },
+  'duvet-set': {
+    name: 'Premier Sateen Duvet Set',
+    basePrice: 15599,
+    colors: ['Crisp White', 'Parchment', 'Almond', 'Pale Gold', 'Sage', 'Slate', 'Navy', 'Charcoal'],
+    sizes: ['Twin/Twin XL', 'Full/Queen', 'King/Cali King'],
+    colorHex: { 'Crisp White': '#FAFAF8', 'Parchment': '#F5F0E6', 'Almond': '#E8DFD0', 'Pale Gold': '#F0E6C8', 'Sage': '#C5D4C0', 'Slate': '#94A3B8', 'Navy': '#1e3a5f', 'Charcoal': '#374151' }
+  },
+  'pillows': {
+    name: 'Regency Bed Pillows',
+    basePrice: 4199,
+    quantity: 2,
+    colors: ['White'],
+    sizes: ['Standard', 'King'],
+    colorHex: { 'White': '#FFFFFF' }
+  }
+};
+
+const discount = 0.20;
+let currentComponent = null;
+let modalColor = null;
+let modalSize = null;
+
+// Gallery
+const images = [
+  'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800&h=800&fit=crop',
+  'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800&h=800&fit=crop'
+];
+let currentImage = 0;
+
+document.querySelectorAll('.gallery__thumb').forEach((thumb, i) => {
+  thumb.addEventListener('click', () => {
+    currentImage = i;
+    updateGallery();
+  });
+});
+
+function updateGallery() {
+  document.getElementById('mainImage').src = images[currentImage];
+  document.querySelectorAll('.gallery__thumb').forEach((t, i) => t.classList.toggle('is-active', i === currentImage));
+}
+
+function prevImage() { currentImage = (currentImage - 1 + images.length) % images.length; updateGallery(); }
+function nextImage() { currentImage = (currentImage + 1) % images.length; updateGallery(); }
+
+// Color swatches
+document.getElementById('colorSwatches').addEventListener('click', (e) => {
+  const swatch = e.target.closest('.color-swatch');
+  if (!swatch) return;
+  document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('is-selected'));
+  swatch.classList.add('is-selected');
+  document.getElementById('colorLabel').textContent = swatch.dataset.color;
+
+  // Update all bundle items to match
+  document.querySelectorAll('.bundle-item').forEach(item => {
+    const comp = item.dataset.component;
+    if (comp !== 'pillows') {
+      item.querySelector('[data-color]').textContent = swatch.dataset.color;
+      const hex = components[comp].colorHex[swatch.dataset.color];
+      item.querySelector('.bundle-item__image > div').style.background = `linear-gradient(135deg, ${hex}, #ddd)`;
+    }
+  });
+});
+
+// Size pills
+document.getElementById('sizePills').addEventListener('click', (e) => {
+  const pill = e.target.closest('.size-pill');
+  if (!pill) return;
+  document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('is-selected'));
+  pill.classList.add('is-selected');
+  document.getElementById('sizeLabel').textContent = pill.dataset.size;
+  updatePrices();
+});
+
+// Modal
+function openModal(componentId) {
+  currentComponent = componentId;
+  const comp = components[componentId];
+  const item = document.querySelector(`[data-component="${componentId}"]`);
+
+  modalColor = item.querySelector('[data-color]').textContent;
+  modalSize = item.querySelector('[data-size]').textContent;
+
+  document.getElementById('modalTitle').textContent = comp.name;
+
+  // Populate swatches
+  document.getElementById('modalSwatches').innerHTML = comp.colors.map(c =>
+    `<button class="modal__swatch ${c === modalColor ? 'is-selected' : ''}" data-color="${c}" style="background: ${comp.colorHex[c]};" onclick="selectModalColor('${c}')"></button>`
+  ).join('');
+
+  // Populate sizes
+  document.getElementById('modalSizes').innerHTML = comp.sizes.map(s =>
+    `<button class="modal__size ${s === modalSize ? 'is-selected' : ''}" data-size="${s}" onclick="selectModalSize('${s}')">${s}</button>`
+  ).join('');
+
+  document.getElementById('customizeModal').classList.add('is-open');
+  document.body.classList.add('modal-open');
+}
+
+function closeModal() {
+  document.getElementById('customizeModal').classList.remove('is-open');
+  document.body.classList.remove('modal-open');
+}
+
+function selectModalColor(color) {
+  modalColor = color;
+  document.querySelectorAll('.modal__swatch').forEach(s => s.classList.toggle('is-selected', s.dataset.color === color));
+}
+
+function selectModalSize(size) {
+  modalSize = size;
+  document.querySelectorAll('.modal__size').forEach(s => s.classList.toggle('is-selected', s.dataset.size === size));
+}
+
+function saveSelection() {
+  const item = document.querySelector(`[data-component="${currentComponent}"]`);
+  const comp = components[currentComponent];
+
+  item.querySelector('[data-color]').textContent = modalColor;
+  item.querySelector('[data-size]').textContent = modalSize;
+
+  const hex = comp.colorHex[modalColor];
+  item.querySelector('.bundle-item__image > div').style.background = `linear-gradient(135deg, ${hex}, #ddd)`;
+
+  updatePrices();
+  closeModal();
+}
+
+function updatePrices() {
+  let totalOriginal = 0;
+  let totalDiscounted = 0;
+
+  document.querySelectorAll('.bundle-item').forEach(item => {
+    const compId = item.dataset.component;
+    const comp = components[compId];
+    const size = item.querySelector('[data-size]').textContent;
+
+    let multiplier = 1;
+    if (size.includes('King')) multiplier = 1.15;
+
+    const qty = comp.quantity || 1;
+    const original = Math.round(comp.basePrice * multiplier * qty);
+    const discounted = Math.round(original * (1 - discount));
+
+    item.querySelector('[data-original]').textContent = formatMoney(original);
+    item.querySelector('[data-price]').textContent = formatMoney(discounted);
+
+    totalOriginal += original;
+    totalDiscounted += discounted;
+  });
+
+  document.getElementById('heroOriginal').textContent = formatMoney(totalOriginal);
+  document.getElementById('heroPrice').textContent = formatMoney(totalDiscounted);
+  document.getElementById('totalOriginal').textContent = formatMoney(totalOriginal);
+  document.getElementById('totalPrice').textContent = formatMoney(totalDiscounted);
+}
+
+function formatMoney(cents) {
+  return '$' + (cents / 100).toFixed(2);
+}
+
+// Accordion
+function toggleAccordion(header) {
+  header.parentElement.classList.toggle('is-open');
+}
+
+// ATC
+document.getElementById('atcButton').addEventListener('click', () => {
+  alert('Added to cart! (Demo)');
+});
+
+// Escape to close modal
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+
+</body>
+</html>
