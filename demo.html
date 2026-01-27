@@ -41,9 +41,9 @@
       <h1 class="bundle-hero__title">Premier Sateen Duvet Bundle</h1>
       <p class="bundle-hero__tagline">Everything you need. One beautiful bundle.</p>
       <div class="bundle-hero__pricing" data-hero-pricing>
-        <span class="bundle-hero__original-price" data-original-price>$384</span>
-        <span class="bundle-hero__bundle-price" data-bundle-price-value>$307</span>
-        <span class="bundle-hero__savings" data-savings-badge>Save $77</span>
+        <span class="bundle-hero__original-price" data-original-price>$383.96</span>
+        <span class="bundle-hero__bundle-price" data-bundle-price-value>$307.17</span>
+        <span class="bundle-hero__savings" data-savings-badge>Save $76.79</span>
       </div>
       <div class="bundle-hero__scroll-hint">
         <span>Scroll to customize</span>
@@ -104,61 +104,112 @@
           </div>
         </div>
 
-        <!-- What's Included -->
-        <div class="bundle-components">
-          <h3 class="bundle-components__title">What's Included</h3>
-          <div class="bundle-components__list">
-            <div class="bundle-component">
-              <div class="bundle-component__image">
-                <span class="bundle-component__icon">🛏️</span>
+        <!-- Brooklinen-Style Bundle Builder -->
+        <div class="bundle-builder" data-bundle-builder>
+          <h3 class="bundle-builder__title">Your bundle:</h3>
+
+          <div class="bundle-builder__items" data-bundle-items>
+            <!-- Sheet Set -->
+            <div class="bundle-item" data-bundle-item data-component-id="sheet-set" data-component-handle="premier-sateen-sheet-set" data-quantity="1">
+              <div class="bundle-item__image">
+                <div class="bundle-item__placeholder bundle-item__placeholder--sheets"></div>
               </div>
-              <div class="bundle-component__info">
-                <h4 class="bundle-component__name">Premier Sateen Sheet Set</h4>
-                <p class="bundle-component__details">4-piece set: fitted sheet, flat sheet, 2 pillowcases</p>
+              <div class="bundle-item__details">
+                <h4 class="bundle-item__name">Premier Sateen Sheet Set</h4>
+                <p class="bundle-item__option">Color: <span data-component-color>Crisp White</span></p>
+                <p class="bundle-item__option">Size: <span data-component-size>Queen</span></p>
+                <div class="bundle-item__pricing">
+                  <span class="bundle-item__original-price" data-component-original>$143.99</span>
+                  <span class="bundle-item__bundle-price" data-component-price>$115.19</span>
+                </div>
               </div>
-              <div class="bundle-component__pricing">
-                <span class="bundle-component__price">$143.99</span>
-              </div>
+              <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="sheet-set">
+                Customize
+              </button>
             </div>
 
-            <div class="bundle-component">
-              <div class="bundle-component__image">
-                <span class="bundle-component__icon">✨</span>
+            <!-- Duvet Set -->
+            <div class="bundle-item" data-bundle-item data-component-id="duvet-set" data-component-handle="premier-sateen-duvet-set" data-quantity="1">
+              <div class="bundle-item__image">
+                <div class="bundle-item__placeholder bundle-item__placeholder--duvet"></div>
               </div>
-              <div class="bundle-component__info">
-                <h4 class="bundle-component__name">Premier Sateen Duvet Set</h4>
-                <p class="bundle-component__details">3-piece set: duvet cover, 2 shams</p>
+              <div class="bundle-item__details">
+                <h4 class="bundle-item__name">Premier Sateen Duvet Set</h4>
+                <p class="bundle-item__option">Color: <span data-component-color>Crisp White</span></p>
+                <p class="bundle-item__option">Size: <span data-component-size>Full/Queen</span></p>
+                <div class="bundle-item__pricing">
+                  <span class="bundle-item__original-price" data-component-original>$155.99</span>
+                  <span class="bundle-item__bundle-price" data-component-price>$124.79</span>
+                </div>
               </div>
-              <div class="bundle-component__pricing">
-                <span class="bundle-component__price">$155.99</span>
-              </div>
+              <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="duvet-set">
+                Customize
+              </button>
             </div>
 
-            <div class="bundle-component">
-              <div class="bundle-component__image">
-                <span class="bundle-component__icon">☁️</span>
+            <!-- Pillows -->
+            <div class="bundle-item" data-bundle-item data-component-id="pillows" data-component-handle="regency-bed-pillow" data-quantity="2">
+              <div class="bundle-item__image">
+                <div class="bundle-item__placeholder bundle-item__placeholder--pillows"></div>
               </div>
-              <div class="bundle-component__info">
-                <h4 class="bundle-component__name">
-                  Regency Bed Pillows
-                  <span class="bundle-component__quantity">×2</span>
-                </h4>
-                <p class="bundle-component__details">Down alternative, medium-firm support</p>
+              <div class="bundle-item__details">
+                <h4 class="bundle-item__name">Regency Bed Pillows</h4>
+                <p class="bundle-item__option">Color: <span data-component-color>White</span></p>
+                <p class="bundle-item__option">Size: <span data-component-size>Standard</span></p>
+                <div class="bundle-item__pricing">
+                  <span class="bundle-item__original-price" data-component-original>$83.98</span>
+                  <span class="bundle-item__bundle-price" data-component-price>$67.18</span>
+                </div>
               </div>
-              <div class="bundle-component__pricing">
-                <span class="bundle-component__price">$83.98</span>
-              </div>
+              <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="pillows">
+                Customize
+              </button>
             </div>
           </div>
+        </div>
 
-          <div class="bundle-components__summary">
-            <div class="bundle-components__summary-row">
-              <span>If purchased separately</span>
-              <span class="bundle-components__original-total">$383.96</span>
+        <!-- Customize Modal -->
+        <div class="bundle-customize-modal" data-customize-modal aria-hidden="true">
+          <div class="bundle-customize-modal__backdrop" data-modal-close></div>
+          <div class="bundle-customize-modal__content" role="dialog" aria-labelledby="customize-modal-title">
+            <div class="bundle-customize-modal__header">
+              <h3 class="bundle-customize-modal__title" id="customize-modal-title" data-modal-title>Customize Item</h3>
+              <button type="button" class="bundle-customize-modal__close" data-modal-close aria-label="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+              </button>
             </div>
-            <div class="bundle-components__summary-row bundle-components__summary-row--savings">
-              <span>Bundle savings (20% off)</span>
-              <span class="bundle-components__savings">−$77</span>
+
+            <div class="bundle-customize-modal__body" data-modal-body>
+              <div class="bundle-customize-modal__product">
+                <div class="bundle-customize-modal__image" data-modal-image></div>
+                <div class="bundle-customize-modal__info">
+                  <p class="bundle-customize-modal__subtitle" data-modal-subtitle>Choose your color and size</p>
+                </div>
+              </div>
+
+              <div class="bundle-customize-modal__options">
+                <div class="bundle-customize-modal__option-group" data-option-group="color">
+                  <label class="bundle-customize-modal__label">Color</label>
+                  <div class="bundle-customize-modal__swatches" data-color-swatches>
+                    <!-- Populated by JavaScript -->
+                  </div>
+                </div>
+
+                <div class="bundle-customize-modal__option-group" data-option-group="size">
+                  <label class="bundle-customize-modal__label">Size</label>
+                  <div class="bundle-customize-modal__sizes" data-size-buttons>
+                    <!-- Populated by JavaScript -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bundle-customize-modal__footer">
+              <button type="button" class="bundle-customize-modal__save" data-modal-save>
+                Save Selection
+              </button>
             </div>
           </div>
         </div>
@@ -174,144 +225,33 @@
           </p>
 
           <form class="bundle-form" data-bundle-form>
-            <!-- Color Selection -->
-            <div class="bundle-selector bundle-selector--color">
-              <label class="bundle-selector__label">
-                Color: <span class="bundle-selector__value" data-color-label>Crisp White</span>
-              </label>
-              <div class="bundle-selector__options" data-color-options>
-                <button
-                  type="button"
-                  class="bundle-color-swatch is-selected"
-                  data-color-swatch
-                  data-color="Crisp White"
-                  data-variant-id="1001"
-                  style="--swatch-color: #FAFAF8; --swatch-border: #E0E0DC;"
-                  aria-label="Select Crisp White"
-                  aria-pressed="true"
-                >
-                  <span class="bundle-color-swatch__inner"></span>
-                  <span class="bundle-color-swatch__check">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  class="bundle-color-swatch"
-                  data-color-swatch
-                  data-color="Parchment"
-                  data-variant-id="1002"
-                  style="--swatch-color: #F5F0E6; --swatch-border: #DDD8CE;"
-                  aria-label="Select Parchment"
-                  aria-pressed="false"
-                >
-                  <span class="bundle-color-swatch__inner"></span>
-                  <span class="bundle-color-swatch__check">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  class="bundle-color-swatch"
-                  data-color-swatch
-                  data-color="Almond"
-                  data-variant-id="1003"
-                  style="--swatch-color: #E8DFD0; --swatch-border: #D0C7B8;"
-                  aria-label="Select Almond"
-                  aria-pressed="false"
-                >
-                  <span class="bundle-color-swatch__inner"></span>
-                  <span class="bundle-color-swatch__check">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  class="bundle-color-swatch"
-                  data-color-swatch
-                  data-color="Pale Gold"
-                  data-variant-id="1004"
-                  style="--swatch-color: #F0E6C8; --swatch-border: #D8CEB0;"
-                  aria-label="Select Pale Gold"
-                  aria-pressed="false"
-                >
-                  <span class="bundle-color-swatch__inner"></span>
-                  <span class="bundle-color-swatch__check">
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                      <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Size Selection -->
-            <div class="bundle-selector bundle-selector--size">
-              <label class="bundle-selector__label">Size</label>
-              <div class="bundle-selector__options bundle-selector__options--buttons" data-size-options>
-                <button
-                  type="button"
-                  class="bundle-size-btn is-selected"
-                  data-size="Queen"
-                  data-variant-id="1001"
-                >
-                  Queen
-                </button>
-                <button
-                  type="button"
-                  class="bundle-size-btn"
-                  data-size="King"
-                  data-variant-id="1005"
-                >
-                  King
-                </button>
-                <button
-                  type="button"
-                  class="bundle-size-btn"
-                  data-size="Cal King"
-                  data-variant-id="1009"
-                >
-                  Cal King
-                </button>
-              </div>
-            </div>
-
-            <input type="hidden" name="id" value="1001" data-variant-input>
-
             <!-- Price Summary -->
             <div class="bundle-price-summary" data-bundle-price>
               <div class="bundle-price-summary__row">
-                <span>À la carte value</span>
-                <span class="bundle-price-summary__original" data-original-price>$384</span>
+                <span>A la carte value</span>
+                <span class="bundle-price-summary__original" data-original-price>$383.96</span>
               </div>
               <div class="bundle-price-summary__row bundle-price-summary__row--savings">
                 <span>Bundle discount (20% off)</span>
-                <span class="bundle-price-summary__discount" data-savings style="color: #4A6741;">−$77</span>
+                <span class="bundle-price-summary__discount" data-savings style="color: #4A6741;">−$76.79</span>
               </div>
               <div class="bundle-price-summary__row bundle-price-summary__row--total">
                 <span>Your price</span>
-                <span class="bundle-price-summary__total" data-bundle-price-value>$307</span>
+                <span class="bundle-price-summary__total" data-bundle-price-value>$307.17</span>
               </div>
               <div class="bundle-price-summary__badge" style="background-color: #4A6741;">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M8 1L10 5.5L15 6L11.5 9.5L12.5 14.5L8 12L3.5 14.5L4.5 9.5L1 6L6 5.5L8 1Z" fill="currentColor"/>
                 </svg>
-                <span>You save $77</span>
+                <span>You save $76.79</span>
               </div>
             </div>
 
+            <input type="hidden" name="id" value="1001" data-variant-input>
+
             <!-- Add to Cart -->
             <button type="submit" class="bundle-atc" data-add-to-cart>
-              <span data-atc-text>Add Bundle to Cart — $307</span>
+              <span data-atc-text>Add Bundle to Cart — $307.17</span>
             </button>
 
             <!-- Trust Badges -->
@@ -369,18 +309,18 @@
   <!-- Product Variants JSON (for JavaScript) -->
   <script type="application/json" data-product-variants>
     [
-      {"id": 1001, "option1": "Crisp White", "option2": "Queen", "price": 30700, "available": true},
-      {"id": 1002, "option1": "Parchment", "option2": "Queen", "price": 30700, "available": true},
-      {"id": 1003, "option1": "Almond", "option2": "Queen", "price": 30700, "available": true},
-      {"id": 1004, "option1": "Pale Gold", "option2": "Queen", "price": 30700, "available": true},
-      {"id": 1005, "option1": "Crisp White", "option2": "King", "price": 35300, "available": true},
-      {"id": 1006, "option1": "Parchment", "option2": "King", "price": 35300, "available": true},
-      {"id": 1007, "option1": "Almond", "option2": "King", "price": 35300, "available": true},
-      {"id": 1008, "option1": "Pale Gold", "option2": "King", "price": 35300, "available": false},
-      {"id": 1009, "option1": "Crisp White", "option2": "Cal King", "price": 35300, "available": true},
-      {"id": 1010, "option1": "Parchment", "option2": "Cal King", "price": 35300, "available": true},
-      {"id": 1011, "option1": "Almond", "option2": "Cal King", "price": 35300, "available": true},
-      {"id": 1012, "option1": "Pale Gold", "option2": "Cal King", "price": 35300, "available": true}
+      {"id": 1001, "option1": "Crisp White", "option2": "Queen", "price": 30717, "available": true},
+      {"id": 1002, "option1": "Parchment", "option2": "Queen", "price": 30717, "available": true},
+      {"id": 1003, "option1": "Almond", "option2": "Queen", "price": 30717, "available": true},
+      {"id": 1004, "option1": "Pale Gold", "option2": "Queen", "price": 30717, "available": true},
+      {"id": 1005, "option1": "Crisp White", "option2": "King", "price": 35325, "available": true},
+      {"id": 1006, "option1": "Parchment", "option2": "King", "price": 35325, "available": true},
+      {"id": 1007, "option1": "Almond", "option2": "King", "price": 35325, "available": true},
+      {"id": 1008, "option1": "Pale Gold", "option2": "King", "price": 35325, "available": false},
+      {"id": 1009, "option1": "Crisp White", "option2": "Cal King", "price": 35325, "available": true},
+      {"id": 1010, "option1": "Parchment", "option2": "Cal King", "price": 35325, "available": true},
+      {"id": 1011, "option1": "Almond", "option2": "Cal King", "price": 35325, "available": true},
+      {"id": 1012, "option1": "Pale Gold", "option2": "Cal King", "price": 35325, "available": true}
     ]
   </script>
 </div>
@@ -390,7 +330,7 @@
 <script>
   // Demo-specific: Show alert instead of actual cart add
   document.addEventListener('cart:item-added', (e) => {
-    alert('Added to cart!\n\nVariant ID: ' + e.detail.item.id + '\nThis is a demo - no actual cart exists.');
+    alert('Added to cart!\n\nThis is a demo - no actual cart exists.');
   });
 
   // Override fetch for demo
@@ -400,11 +340,16 @@
       const body = JSON.parse(options.body);
       return Promise.resolve({
         ok: true,
-        json: () => Promise.resolve({ id: body.id, price: 30700 })
+        json: () => Promise.resolve({ id: body.id, price: 30717 })
       });
     }
     return originalFetch.apply(this, arguments);
   };
+
+  // Log customization events
+  document.addEventListener('bundle:component-customized', (e) => {
+    console.log('Component customized:', e.detail);
+  });
 </script>
 
 </body>

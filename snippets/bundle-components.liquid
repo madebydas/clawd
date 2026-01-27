@@ -1,17 +1,19 @@
 {% comment %}
-  Bundle Components Display
-  Shows what's included in the bundle with individual pricing
+  Bundle Components Display - Brooklinen Style
+  Shows customizable bundle items with individual pricing
 
   Accepts:
   - components: {Array} Array of component product references
   - quantities: {Object} JSON object mapping product IDs to quantities
   - discount: {Number} Discount percentage
+  - current_color: {String} Currently selected bundle color
+  - current_size: {String} Currently selected bundle size
 {% endcomment %}
 
-<div class="bundle-components">
-  <h3 class="bundle-components__title">What's Included</h3>
+<div class="bundle-builder" data-bundle-builder>
+  <h3 class="bundle-builder__title">Your bundle:</h3>
 
-  <div class="bundle-components__list">
+  <div class="bundle-builder__items" data-bundle-items>
     {%- if components != blank -%}
       {%- for component in components -%}
         {%- assign quantity = 1 -%}
@@ -24,63 +26,160 @@
           {%- endfor -%}
         {%- endif -%}
 
-        {%- render 'bundle-component-card',
-          component: component,
-          quantity: quantity,
-          discount: discount
-        -%}
+        {%- assign component_variant = component.selected_or_first_available_variant -%}
+        {%- assign original_price = component_variant.price | times: quantity -%}
+        {%- assign discount_multiplier = 100 | minus: discount -%}
+        {%- assign bundle_price = original_price | times: discount_multiplier | divided_by: 100 -%}
+
+        <div
+          class="bundle-item"
+          data-bundle-item
+          data-component-id="{{ component.id }}"
+          data-component-handle="{{ component.handle }}"
+          data-quantity="{{ quantity }}"
+        >
+          <div class="bundle-item__image">
+            {%- if component.featured_image -%}
+              <img
+                src="{{ component.featured_image | image_url: width: 120 }}"
+                alt="{{ component.title }}"
+                width="120"
+                height="120"
+                loading="lazy"
+              >
+            {%- else -%}
+              <div class="bundle-item__placeholder"></div>
+            {%- endif -%}
+          </div>
+
+          <div class="bundle-item__details">
+            <h4 class="bundle-item__name">{{ component.title }}</h4>
+            <p class="bundle-item__option">
+              Color: <span data-component-color>{{ current_color | default: component_variant.option1 }}</span>
+            </p>
+            <p class="bundle-item__option">
+              Size: <span data-component-size>{{ current_size | default: component_variant.option2 }}</span>
+            </p>
+            <div class="bundle-item__pricing">
+              <span class="bundle-item__original-price" data-component-original>{{ original_price | money }}</span>
+              <span class="bundle-item__bundle-price" data-component-price>{{ bundle_price | money }}</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="bundle-item__customize"
+            data-customize-trigger
+            data-component-id="{{ component.id }}"
+            aria-label="Customize {{ component.title }}"
+          >
+            Customize
+          </button>
+        </div>
       {%- endfor -%}
     {%- else -%}
       {%- comment -%} Fallback demo content when metafields not configured {%- endcomment -%}
-      <div class="bundle-component">
-        <div class="bundle-component__info">
-          <span class="bundle-component__icon">🛏️</span>
-          <div>
-            <h4 class="bundle-component__name">Premier Sateen Sheet Set</h4>
-            <p class="bundle-component__details">4-piece set: fitted sheet, flat sheet, 2 pillowcases</p>
+
+      <div class="bundle-item" data-bundle-item data-component-id="sheet-set" data-component-handle="premier-sateen-sheet-set" data-quantity="1">
+        <div class="bundle-item__image">
+          <div class="bundle-item__placeholder bundle-item__placeholder--sheets"></div>
+        </div>
+        <div class="bundle-item__details">
+          <h4 class="bundle-item__name">Premier Sateen Sheet Set</h4>
+          <p class="bundle-item__option">Color: <span data-component-color>Crisp White</span></p>
+          <p class="bundle-item__option">Size: <span data-component-size>Queen</span></p>
+          <div class="bundle-item__pricing">
+            <span class="bundle-item__original-price" data-component-original>$143.99</span>
+            <span class="bundle-item__bundle-price" data-component-price>$115.19</span>
           </div>
         </div>
-        <div class="bundle-component__pricing">
-          <span class="bundle-component__price">$143.99</span>
-        </div>
+        <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="sheet-set">
+          Customize
+        </button>
       </div>
 
-      <div class="bundle-component">
-        <div class="bundle-component__info">
-          <span class="bundle-component__icon">✨</span>
-          <div>
-            <h4 class="bundle-component__name">Premier Sateen Duvet Set</h4>
-            <p class="bundle-component__details">3-piece set: duvet cover, 2 shams</p>
+      <div class="bundle-item" data-bundle-item data-component-id="duvet-set" data-component-handle="premier-sateen-duvet-set" data-quantity="1">
+        <div class="bundle-item__image">
+          <div class="bundle-item__placeholder bundle-item__placeholder--duvet"></div>
+        </div>
+        <div class="bundle-item__details">
+          <h4 class="bundle-item__name">Premier Sateen Duvet Set</h4>
+          <p class="bundle-item__option">Color: <span data-component-color>Crisp White</span></p>
+          <p class="bundle-item__option">Size: <span data-component-size>Queen</span></p>
+          <div class="bundle-item__pricing">
+            <span class="bundle-item__original-price" data-component-original>$155.99</span>
+            <span class="bundle-item__bundle-price" data-component-price>$124.79</span>
           </div>
         </div>
-        <div class="bundle-component__pricing">
-          <span class="bundle-component__price">$155.99</span>
-        </div>
+        <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="duvet-set">
+          Customize
+        </button>
       </div>
 
-      <div class="bundle-component">
-        <div class="bundle-component__info">
-          <span class="bundle-component__icon">☁️</span>
-          <div>
-            <h4 class="bundle-component__name">Regency Bed Pillows</h4>
-            <p class="bundle-component__details">2 pillows: Down alternative, medium-firm</p>
+      <div class="bundle-item" data-bundle-item data-component-id="pillows" data-component-handle="regency-bed-pillow" data-quantity="2">
+        <div class="bundle-item__image">
+          <div class="bundle-item__placeholder bundle-item__placeholder--pillows"></div>
+        </div>
+        <div class="bundle-item__details">
+          <h4 class="bundle-item__name">Regency Bed Pillows</h4>
+          <p class="bundle-item__option">Color: <span data-component-color>White</span></p>
+          <p class="bundle-item__option">Size: <span data-component-size>Standard</span></p>
+          <div class="bundle-item__pricing">
+            <span class="bundle-item__original-price" data-component-original>$83.98</span>
+            <span class="bundle-item__bundle-price" data-component-price>$67.18</span>
           </div>
         </div>
-        <div class="bundle-component__pricing">
-          <span class="bundle-component__price">$83.98</span>
-        </div>
+        <button type="button" class="bundle-item__customize" data-customize-trigger data-component-id="pillows">
+          Customize
+        </button>
       </div>
+
     {%- endif -%}
   </div>
+</div>
 
-  <div class="bundle-components__summary">
-    <div class="bundle-components__summary-row">
-      <span>If purchased separately</span>
-      <span class="bundle-components__original-total" data-components-original>$383.96</span>
+{%- comment -%} Customize Modal {%- endcomment -%}
+<div class="bundle-customize-modal" data-customize-modal aria-hidden="true">
+  <div class="bundle-customize-modal__backdrop" data-modal-close></div>
+  <div class="bundle-customize-modal__content" role="dialog" aria-labelledby="customize-modal-title">
+    <div class="bundle-customize-modal__header">
+      <h3 class="bundle-customize-modal__title" id="customize-modal-title" data-modal-title>Customize Item</h3>
+      <button type="button" class="bundle-customize-modal__close" data-modal-close aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
     </div>
-    <div class="bundle-components__summary-row bundle-components__summary-row--savings">
-      <span>Bundle savings ({{ discount }}% off)</span>
-      <span class="bundle-components__savings" data-components-savings>-$77</span>
+
+    <div class="bundle-customize-modal__body" data-modal-body>
+      <div class="bundle-customize-modal__product">
+        <div class="bundle-customize-modal__image" data-modal-image></div>
+        <div class="bundle-customize-modal__info">
+          <p class="bundle-customize-modal__subtitle" data-modal-subtitle>Select options</p>
+        </div>
+      </div>
+
+      <div class="bundle-customize-modal__options">
+        <div class="bundle-customize-modal__option-group" data-option-group="color">
+          <label class="bundle-customize-modal__label">Color</label>
+          <div class="bundle-customize-modal__swatches" data-color-swatches>
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+
+        <div class="bundle-customize-modal__option-group" data-option-group="size">
+          <label class="bundle-customize-modal__label">Size</label>
+          <div class="bundle-customize-modal__sizes" data-size-buttons>
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bundle-customize-modal__footer">
+      <button type="button" class="bundle-customize-modal__save" data-modal-save>
+        Save Selection
+      </button>
     </div>
   </div>
 </div>

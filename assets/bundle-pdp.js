@@ -373,3 +373,396 @@ document.addEventListener('shopify:section:load', (e) => {
 if (typeof window !== 'undefined') {
   window.BundlePDP = BundlePDP;
 }
+
+/**
+ * Bundle Customizer - Brooklinen Style
+ * Handles individual component customization within a bundle
+ */
+class BundleCustomizer {
+  constructor(container) {
+    this.container = container;
+    this.modal = container.querySelector('[data-customize-modal]');
+    this.bundleItems = container.querySelectorAll('[data-bundle-item]');
+    this.discount = parseInt(container.dataset.discount, 10) || 20;
+
+    // Modal elements
+    this.modalTitle = this.modal?.querySelector('[data-modal-title]');
+    this.modalImage = this.modal?.querySelector('[data-modal-image]');
+    this.modalSubtitle = this.modal?.querySelector('[data-modal-subtitle]');
+    this.colorSwatches = this.modal?.querySelector('[data-color-swatches]');
+    this.sizeButtons = this.modal?.querySelector('[data-size-buttons]');
+    this.saveButton = this.modal?.querySelector('[data-modal-save]');
+
+    // Current editing state
+    this.currentComponent = null;
+    this.selectedColor = null;
+    this.selectedSize = null;
+
+    // Component data (would be populated from Shopify in production)
+    this.componentData = this.getComponentData();
+
+    this.init();
+  }
+
+  getComponentData() {
+    // Demo component data - in production this would come from Shopify metafields
+    return {
+      'sheet-set': {
+        id: 'sheet-set',
+        name: 'Premier Sateen Sheet Set',
+        handle: 'premier-sateen-sheet-set',
+        basePrice: 14399,
+        colors: ['Crisp White', 'Parchment', 'Almond', 'Pale Gold'],
+        sizes: ['Twin', 'Full', 'Queen', 'King', 'Cal King'],
+        colorHex: {
+          'Crisp White': '#FAFAF8',
+          'Parchment': '#F5F0E6',
+          'Almond': '#E8DFD0',
+          'Pale Gold': '#F0E6C8'
+        }
+      },
+      'duvet-set': {
+        id: 'duvet-set',
+        name: 'Premier Sateen Duvet Set',
+        handle: 'premier-sateen-duvet-set',
+        basePrice: 15599,
+        colors: ['Crisp White', 'Parchment', 'Almond', 'Pale Gold'],
+        sizes: ['Full/Queen', 'King/Cal King'],
+        colorHex: {
+          'Crisp White': '#FAFAF8',
+          'Parchment': '#F5F0E6',
+          'Almond': '#E8DFD0',
+          'Pale Gold': '#F0E6C8'
+        }
+      },
+      'pillows': {
+        id: 'pillows',
+        name: 'Regency Bed Pillows',
+        handle: 'regency-bed-pillow',
+        basePrice: 4199,
+        colors: ['White'],
+        sizes: ['Standard', 'King'],
+        colorHex: {
+          'White': '#FFFFFF'
+        }
+      }
+    };
+  }
+
+  init() {
+    if (!this.modal) return;
+    this.bindEvents();
+  }
+
+  bindEvents() {
+    // Customize button clicks
+    this.bundleItems.forEach(item => {
+      const customizeBtn = item.querySelector('[data-customize-trigger]');
+      if (customizeBtn) {
+        customizeBtn.addEventListener('click', () => {
+          this.openModal(item);
+        });
+      }
+    });
+
+    // Modal close buttons
+    this.modal.querySelectorAll('[data-modal-close]').forEach(btn => {
+      btn.addEventListener('click', () => this.closeModal());
+    });
+
+    // Save button
+    if (this.saveButton) {
+      this.saveButton.addEventListener('click', () => this.saveSelection());
+    }
+
+    // Close on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && this.isOpen()) {
+        this.closeModal();
+      }
+    });
+
+    // Close on backdrop click (already handled by [data-modal-close] on backdrop)
+  }
+
+  openModal(bundleItem) {
+    const componentId = bundleItem.dataset.componentId;
+    const component = this.componentData[componentId];
+
+    if (!component) {
+      console.warn('Component data not found:', componentId);
+      return;
+    }
+
+    this.currentComponent = {
+      element: bundleItem,
+      id: componentId,
+      data: component,
+      quantity: parseInt(bundleItem.dataset.quantity, 10) || 1
+    };
+
+    // Get current selections from the bundle item
+    this.selectedColor = bundleItem.querySelector('[data-component-color]')?.textContent || component.colors[0];
+    this.selectedSize = bundleItem.querySelector('[data-component-size]')?.textContent || component.sizes[0];
+
+    // Populate modal
+    this.populateModal(component);
+
+    // Show modal
+    this.modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+
+    // Focus first interactive element
+    setTimeout(() => {
+      const firstSwatch = this.colorSwatches?.querySelector('button');
+      if (firstSwatch) firstSwatch.focus();
+    }, 100);
+  }
+
+  closeModal() {
+    this.modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    this.currentComponent = null;
+  }
+
+  isOpen() {
+    return this.modal.getAttribute('aria-hidden') === 'false';
+  }
+
+  populateModal(component) {
+    // Set title
+    if (this.modalTitle) {
+      this.modalTitle.textContent = component.name;
+    }
+
+    // Set subtitle
+    if (this.modalSubtitle) {
+      this.modalSubtitle.textContent = 'Choose your color and size';
+    }
+
+    // Set image placeholder (in production, would use actual product images)
+    if (this.modalImage) {
+      this.modalImage.innerHTML = `
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, ${component.colorHex[this.selectedColor] || '#eee'} 0%, #ddd 100%); border-radius: 8px;"></div>
+      `;
+    }
+
+    // Populate color swatches
+    if (this.colorSwatches) {
+      this.colorSwatches.innerHTML = component.colors.map(color => `
+        <button
+          type="button"
+          class="bundle-customize-modal__swatch ${color === this.selectedColor ? 'is-selected' : ''}"
+          data-color="${color}"
+          style="--swatch-color: ${component.colorHex[color] || '#eee'};"
+          aria-label="Select ${color}"
+          aria-pressed="${color === this.selectedColor}"
+        >
+          <span class="bundle-customize-modal__swatch-check">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8L6.5 11.5L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+      `).join('');
+
+      // Bind click events
+      this.colorSwatches.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => this.selectModalColor(btn.dataset.color));
+      });
+    }
+
+    // Populate size buttons
+    if (this.sizeButtons) {
+      this.sizeButtons.innerHTML = component.sizes.map(size => `
+        <button
+          type="button"
+          class="bundle-customize-modal__size-btn ${size === this.selectedSize ? 'is-selected' : ''}"
+          data-size="${size}"
+          aria-pressed="${size === this.selectedSize}"
+        >
+          ${size}
+        </button>
+      `).join('');
+
+      // Bind click events
+      this.sizeButtons.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => this.selectModalSize(btn.dataset.size));
+      });
+    }
+  }
+
+  selectModalColor(color) {
+    this.selectedColor = color;
+
+    // Update UI
+    this.colorSwatches?.querySelectorAll('button').forEach(btn => {
+      const isSelected = btn.dataset.color === color;
+      btn.classList.toggle('is-selected', isSelected);
+      btn.setAttribute('aria-pressed', isSelected);
+    });
+
+    // Update modal image color
+    if (this.modalImage && this.currentComponent) {
+      const colorHex = this.currentComponent.data.colorHex[color] || '#eee';
+      this.modalImage.innerHTML = `
+        <div style="width: 100%; height: 100%; background: linear-gradient(135deg, ${colorHex} 0%, #ddd 100%); border-radius: 8px;"></div>
+      `;
+    }
+  }
+
+  selectModalSize(size) {
+    this.selectedSize = size;
+
+    // Update UI
+    this.sizeButtons?.querySelectorAll('button').forEach(btn => {
+      const isSelected = btn.dataset.size === size;
+      btn.classList.toggle('is-selected', isSelected);
+      btn.setAttribute('aria-pressed', isSelected);
+    });
+  }
+
+  saveSelection() {
+    if (!this.currentComponent) return;
+
+    const { element, data, quantity } = this.currentComponent;
+
+    // Update the bundle item display
+    const colorEl = element.querySelector('[data-component-color]');
+    const sizeEl = element.querySelector('[data-component-size]');
+    const originalPriceEl = element.querySelector('[data-component-original]');
+    const bundlePriceEl = element.querySelector('[data-component-price]');
+
+    if (colorEl) colorEl.textContent = this.selectedColor;
+    if (sizeEl) sizeEl.textContent = this.selectedSize;
+
+    // Calculate new price based on size (demo logic - in production would use variant prices)
+    let priceMultiplier = 1;
+    if (this.selectedSize.includes('King')) {
+      priceMultiplier = 1.15;
+    } else if (this.selectedSize === 'Cal King') {
+      priceMultiplier = 1.15;
+    }
+
+    const originalPrice = Math.round(data.basePrice * priceMultiplier * quantity);
+    const discountedPrice = Math.round(originalPrice * (100 - this.discount) / 100);
+
+    if (originalPriceEl) originalPriceEl.textContent = this.formatMoney(originalPrice);
+    if (bundlePriceEl) bundlePriceEl.textContent = this.formatMoney(discountedPrice);
+
+    // Update placeholder color
+    const placeholder = element.querySelector('.bundle-item__placeholder');
+    if (placeholder) {
+      const colorHex = data.colorHex[this.selectedColor] || '#eee';
+      placeholder.style.background = `linear-gradient(135deg, ${colorHex} 0%, #ddd 100%)`;
+    }
+
+    // Dispatch event for tracking
+    this.container.dispatchEvent(new CustomEvent('bundle:component-customized', {
+      detail: {
+        componentId: this.currentComponent.id,
+        color: this.selectedColor,
+        size: this.selectedSize
+      },
+      bubbles: true
+    }));
+
+    // Update bundle totals
+    this.updateBundleTotals();
+
+    // Close modal
+    this.closeModal();
+  }
+
+  updateBundleTotals() {
+    // Sum up all component prices
+    let totalOriginal = 0;
+    let totalBundle = 0;
+
+    this.bundleItems.forEach(item => {
+      const originalText = item.querySelector('[data-component-original]')?.textContent || '$0';
+      const bundleText = item.querySelector('[data-component-price]')?.textContent || '$0';
+
+      totalOriginal += this.parseMoney(originalText);
+      totalBundle += this.parseMoney(bundleText);
+    });
+
+    const savings = totalOriginal - totalBundle;
+
+    // Update hero pricing if exists
+    const hero = this.container.querySelector('[data-bundle-hero]');
+    if (hero) {
+      const heroOriginal = hero.querySelector('[data-original-price]');
+      const heroBundle = hero.querySelector('[data-bundle-price-value]');
+      const heroSavings = hero.querySelector('[data-savings-badge]');
+
+      if (heroOriginal) heroOriginal.textContent = this.formatMoney(totalOriginal);
+      if (heroBundle) heroBundle.textContent = this.formatMoney(totalBundle);
+      if (heroSavings) heroSavings.textContent = `Save ${this.formatMoney(savings)}`;
+    }
+
+    // Update price summary if exists
+    const priceSummary = this.container.querySelector('[data-bundle-price]');
+    if (priceSummary) {
+      const summaryOriginal = priceSummary.querySelector('[data-original-price]');
+      const summaryBundle = priceSummary.querySelector('[data-bundle-price-value]');
+      const summarySavings = priceSummary.querySelector('[data-savings]');
+
+      if (summaryOriginal) summaryOriginal.textContent = this.formatMoney(totalOriginal);
+      if (summaryBundle) summaryBundle.textContent = this.formatMoney(totalBundle);
+      if (summarySavings) summarySavings.textContent = `−${this.formatMoney(savings)}`;
+    }
+
+    // Update ATC button
+    const atcText = this.container.querySelector('[data-atc-text]');
+    if (atcText) {
+      atcText.textContent = `Add Bundle to Cart — ${this.formatMoney(totalBundle)}`;
+    }
+  }
+
+  formatMoney(cents) {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(cents / 100);
+  }
+
+  parseMoney(str) {
+    const cleaned = str.replace(/[^0-9.-]/g, '');
+    return Math.round(parseFloat(cleaned) * 100) || 0;
+  }
+}
+
+// Initialize Bundle Customizer
+function initBundleCustomizer() {
+  const bundleContainers = document.querySelectorAll('.bundle-pdp');
+  bundleContainers.forEach(container => {
+    if (!container.dataset.customizerInitialized) {
+      new BundleCustomizer(container);
+      container.dataset.customizerInitialized = 'true';
+    }
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBundleCustomizer);
+} else {
+  initBundleCustomizer();
+}
+
+// Re-initialize on Shopify section reload
+document.addEventListener('shopify:section:load', (e) => {
+  const container = e.target.querySelector('.bundle-pdp');
+  if (container) {
+    container.dataset.customizerInitialized = '';
+    new BundleCustomizer(container);
+    container.dataset.customizerInitialized = 'true';
+  }
+});
+
+// Export for external use
+if (typeof window !== 'undefined') {
+  window.BundleCustomizer = BundleCustomizer;
+}

@@ -770,3 +770,448 @@
     background: white;
   }
 }
+
+/* ==========================================================================
+   Brooklinen-Style Bundle Builder
+   ========================================================================== */
+
+.bundle-builder {
+  margin-top: 40px;
+}
+
+.bundle-builder__title {
+  font-family: var(--bundle-font-body);
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2456;
+  margin: 0 0 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.bundle-builder__items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Bundle Item Card - Brooklinen Style */
+.bundle-item {
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 24px;
+  background: #faf8f5;
+  border-radius: 12px;
+  transition: box-shadow 0.2s ease;
+}
+
+.bundle-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+@media (max-width: 600px) {
+  .bundle-item {
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .bundle-item__customize {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 8px;
+  }
+}
+
+.bundle-item__image {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+  .bundle-item__image {
+    width: 80px;
+    height: 80px;
+  }
+}
+
+.bundle-item__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bundle-item__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #e8e4dc 0%, #d4cfc5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bundle-item__placeholder--sheets {
+  background: linear-gradient(135deg, #f5f3ef 0%, #e8e4dc 100%);
+}
+
+.bundle-item__placeholder--duvet {
+  background: linear-gradient(135deg, #e8e4dc 0%, #d9d4ca 100%);
+}
+
+.bundle-item__placeholder--pillows {
+  background: linear-gradient(135deg, #f0ede8 0%, #e5e1da 100%);
+}
+
+.bundle-item__details {
+  min-width: 0;
+}
+
+.bundle-item__name {
+  font-family: var(--bundle-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2456;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.bundle-item__option {
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+.bundle-item__option span {
+  color: #374151;
+}
+
+.bundle-item__pricing {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.bundle-item__original-price {
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  color: #9ca3af;
+  text-decoration: line-through;
+}
+
+.bundle-item__bundle-price {
+  font-family: var(--bundle-font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2456;
+}
+
+.bundle-item__customize {
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  color: #1a2456;
+  background: none;
+  border: none;
+  padding: 8px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.bundle-item__customize:hover {
+  color: #3d4f8f;
+}
+
+.bundle-item__customize:focus {
+  outline: 2px solid #1a2456;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Customize Modal - Brooklinen Style
+   ========================================================================== */
+
+.bundle-customize-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.bundle-customize-modal[aria-hidden="false"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bundle-customize-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 36, 86, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.bundle-customize-modal__content {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.bundle-customize-modal[aria-hidden="false"] .bundle-customize-modal__content {
+  transform: translateY(0) scale(1);
+}
+
+.bundle-customize-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bundle-customize-modal__title {
+  font-family: var(--bundle-font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a2456;
+  margin: 0;
+}
+
+.bundle-customize-modal__close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 50%;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.bundle-customize-modal__close:hover {
+  background: #f3f4f6;
+  color: #1a2456;
+}
+
+.bundle-customize-modal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.bundle-customize-modal__product {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.bundle-customize-modal__image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  background: #faf8f5;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.bundle-customize-modal__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bundle-customize-modal__info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.bundle-customize-modal__subtitle {
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.bundle-customize-modal__options {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bundle-customize-modal__option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bundle-customize-modal__label {
+  font-family: var(--bundle-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a2456;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bundle-customize-modal__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bundle-customize-modal__swatch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  background: var(--swatch-color, #eee);
+  padding: 0;
+}
+
+.bundle-customize-modal__swatch:hover {
+  transform: scale(1.08);
+  border-color: #9ca3af;
+}
+
+.bundle-customize-modal__swatch.is-selected {
+  border-color: #1a2456;
+  border-width: 3px;
+}
+
+.bundle-customize-modal__swatch.is-selected::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.bundle-customize-modal__swatch-check {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a2456;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bundle-customize-modal__swatch.is-selected .bundle-customize-modal__swatch-check {
+  opacity: 1;
+}
+
+.bundle-customize-modal__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bundle-customize-modal__size-btn {
+  padding: 12px 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bundle-customize-modal__size-btn:hover:not(:disabled) {
+  border-color: #9ca3af;
+  background: #faf8f5;
+}
+
+.bundle-customize-modal__size-btn.is-selected {
+  border-color: #1a2456;
+  border-width: 2px;
+  background: #f0f4ff;
+  color: #1a2456;
+  font-weight: 500;
+}
+
+.bundle-customize-modal__size-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.bundle-customize-modal__footer {
+  padding: 20px 24px;
+  border-top: 1px solid #e5e7eb;
+  background: #faf8f5;
+}
+
+.bundle-customize-modal__save {
+  width: 100%;
+  padding: 16px 24px;
+  background: #1a2456;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: var(--bundle-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.bundle-customize-modal__save:hover {
+  background: #2d3a6e;
+  transform: translateY(-1px);
+}
+
+.bundle-customize-modal__save:active {
+  transform: translateY(0);
+}
+
+/* Body scroll lock when modal is open */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Reduced motion for modal */
+@media (prefers-reduced-motion: reduce) {
+  .bundle-customize-modal,
+  .bundle-customize-modal__content {
+    transition: none;
+  }
+}
