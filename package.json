@@ -1,0 +1,38 @@
+{
+  "name": "@das/ai-meta-ads",
+  "version": "0.1.0",
+  "description": "AI-powered Meta ads system: pain-point mining → ad creative generation → landing pages → scaled testing",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "pipeline": "tsx src/cli.ts pipeline",
+    "research": "tsx src/cli.ts research",
+    "generate-ads": "tsx src/cli.ts generate-ads",
+    "render-creatives": "tsx src/cli.ts render-creatives",
+    "generate-landing-pages": "tsx src/cli.ts generate-landing-pages",
+    "create-campaigns": "tsx src/cli.ts create-campaigns",
+    "strapi:setup": "tsx src/strapi/setup.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "axios": "^1.7.0",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.0",
+    "html-to-image": "^1.11.0",
+    "jsdom": "^25.0.0",
+    "puppeteer": "^23.0.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
